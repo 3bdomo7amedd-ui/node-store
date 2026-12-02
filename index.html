@@ -86,6 +86,11 @@
   .btn.disabled{background:#b8c1d1;pointer-events:none}
   .btn svg{width:16px;height:16px}
 
+  .price .ask{font-size:13px;color:var(--orange);font-weight:700}
+  .more{grid-column:1/-1;text-align:center;padding:10px 0}
+  .more button{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:15px;font-weight:700}
+  .more button:hover{background:var(--navy-3)}
+  @media(min-width:800px){.chips{flex-wrap:wrap;overflow:visible}}
   .empty{grid-column:1/-1;text-align:center;padding:60px 10px;color:var(--muted)}
   .empty b{display:block;font-size:20px;color:var(--text);margin-bottom:6px}
 
@@ -198,7 +203,7 @@ const CONFIG = {
   // رقم واتساب بصيغة دولية بدون + أو أصفار. مثال مصر: 201001234567
   WHATSAPP: "201020827043",
   STORE_NAME: "NODE for Electronics",
-  // رابط جوجل شيت المنشور كـ CSV (اتركه فاضي لاستخدام products.json)
+  // رابط جوجل شيت المنشور كـ CSV (اتركه  لاستخدام products.json)
   SHEET_CSV: ""
 };
 /* ========================================================== */
@@ -217,14 +222,17 @@ const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
 // توحيد النص العربي للبحث المرن (همزات، تاء مربوطة، ياء، تشكيل، أرقام)
 function norm(s){
   return String(s||"").toLowerCase()
+    .replace(/[µμ]/g,"u").replace(/[ωΩ]/g,"ohm")
     .replace(/[\u064B-\u065F\u0640]/g,"")
     .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
     .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
     .replace(/[^a-z0-9\u0621-\u064A\s]/g," ").replace(/\s+/g," ").trim();
 }
 const fmt = n => Number(n).toLocaleString("ar-EG");
+const priceHTML = p => p.price>0 ? `${fmt(p.price)} <small>${CURRENCY}</small>` : `<small class="ask">السعر عند الطلب</small>`;
+const PAGE = 48; let shown = PAGE;
 const waLink = text => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}`;
-const orderText = p => `أهلاً ${CONFIG.STORE_NAME} 👋\nعايز أطلب:\n• ${p.name}\n• السعر: ${p.price} ${CURRENCY}\nهل متوفر؟`;
+const orderText = p => `أهلاً ${CONFIG.STORE_NAME} 👋\nعايز أطلب:\n• ${p.name}\n` + (p.price>0 ? `• السعر: ${p.price} ${CURRENCY}\n` : "") + `هل متوفر وبكام؟`;
 
 const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 00-8.46 15.04L2 22l5.1-1.34A9.9 9.9 0 1012.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.11-1.9-.12a17 17 0 01-1.72-.64c-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12s.78-2.2 1.05-2.5c.28-.3.6-.38.8-.38l.58.01c.19 0 .44-.07.68.52.25.6.85 2.07.92 2.22.08.15.13.33.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.18.3.78 1.28 1.67 2.07 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>`;
 
@@ -249,6 +257,20 @@ function filtered(){
     return true;
   });
   const s = $("#sort").value;
+  if(words.length && s==="default"){   // الأقرب أولًا: الاسم ثم الكلمات المفتاحية ثم الوصف
+    const phrase = words.join(" ");
+    const score = p=>{
+      const n=norm(p.name), t=norm((p.tags||[]).join(" ")), d=norm(p.description);
+      const nw=" "+n+" ", tw=" "+t+" ";
+      let x = (n.includes(phrase)||t.includes(phrase)) ? 10 : 0;
+      words.forEach(w=>{
+        x += n.includes(w)?3 : t.includes(w)?2 : d.includes(w)?1 : 0;
+        if(nw.includes(" "+w+" ")||tw.includes(" "+w+" ")) x += 5;   // كلمة كاملة أفضل من جزء من كلمة
+      });
+      return x;
+    };
+    list = list.map(p=>[score(p),p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  }
   if(s==="low") list.sort((a,b)=>a.price-b.price);
   else if(s==="high") list.sort((a,b)=>b.price-a.price);
   else if(s==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
@@ -260,10 +282,11 @@ function render(){
   const hasFilter = $("#q").value || $("#minP").value || $("#maxP").value || activeCat!=="الكل" || $("#sort").value!=="default";
   $("#reset").hidden = !hasFilter;
   $("#count").textContent = `${fmt(list.length)} منتج`;
-  $("#grid").innerHTML = list.length ? list.map(p=>`
+  const page = list.slice(0,shown);
+  $("#grid").innerHTML = list.length ? page.map(p=>`
     <article class="card" data-id="${p.id}">
       <div class="thumb">
-        <img src="${esc(p.image||"")}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=PLACEHOLDER">
+        <img src="${esc(p.image||"")||PLACEHOLDER}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=PLACEHOLDER">
         <span class="badge ${p.inStock?"in":"out"}">${p.inStock?"متوفر":"غير متوفر"}</span>
         <span class="cat">${esc(p.category)}</span>
       </div>
@@ -271,12 +294,14 @@ function render(){
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.description)}</p>
         <div class="foot">
-          <div class="price">${fmt(p.price)} <small>${CURRENCY}</small></div>
+          <div class="price">${priceHTML(p)}</div>
           <a class="btn ${p.inStock?"":"disabled"}" href="${waLink(orderText(p))}" target="_blank" rel="noopener">${WA_ICON} اطلب</a>
         </div>
       </div>
     </article>`).join("") :
     `<div class="empty"><b>مفيش نتائج مطابقة</b>جرّب كلمة تانية أو امسح الفلاتر. ولو بتدور على حاجة معينة اسألنا على واتساب.</div>`;
+  if(list.length>shown) $("#grid").insertAdjacentHTML("beforeend",
+    `<div class="more"><button id="more">عرض المزيد (${fmt(list.length-shown)} منتج متبقي)</button></div>`);
 }
 
 function openModal(id){
@@ -287,7 +312,7 @@ function openModal(id){
     <div class="info">
       <span class="badge ${p.inStock?"in":"out"}" style="position:static;width:fit-content">${p.inStock?"متوفر":"غير متوفر"}</span>
       <h2>${esc(p.name)}</h2>
-      <div class="price">${fmt(p.price)} <small>${CURRENCY}</small></div>
+      <div class="price">${priceHTML(p)}</div>
       <p class="desc">${esc(p.description)}</p>
       <div class="tags">${[p.category,...(p.tags||[])].map(t=>`<span>${esc(t)}</span>`).join("")}</div>
       <a class="btn ${p.inStock?"":"disabled"}" href="${waLink(orderText(p))}" target="_blank" rel="noopener">${WA_ICON} اطلب عبر واتساب</a>
@@ -299,19 +324,21 @@ function closeModal(){ $("#overlay").classList.remove("open"); document.body.sty
 
 function resetAll(){
   $("#q").value="";$("#minP").value="";$("#maxP").value="";$("#sort").value="default";activeCat="الكل";
-  renderChips();render();
+  renderChips();rerender();
 }
 
 // أحداث
-let t; $("#q").addEventListener("input",()=>{clearTimeout(t);t=setTimeout(render,120)});
-["#minP","#maxP"].forEach(s=>$(s).addEventListener("input",render));
-$("#sort").addEventListener("change",render);
+const rerender = () => { shown = PAGE; render(); };
+let t; $("#q").addEventListener("input",()=>{clearTimeout(t);t=setTimeout(rerender,120)});
+["#minP","#maxP"].forEach(s=>$(s).addEventListener("input",rerender));
+$("#sort").addEventListener("change",rerender);
 $("#reset").addEventListener("click",resetAll);
 $("#chips").addEventListener("click",e=>{
   const b=e.target.closest(".chip"); if(!b) return;
-  activeCat=b.dataset.c; renderChips(); render();
+  activeCat=b.dataset.c; renderChips(); rerender();
 });
 $("#grid").addEventListener("click",e=>{
+  if(e.target.closest("#more")){ shown += PAGE; render(); return; }
   if(e.target.closest(".btn")) return;
   const c=e.target.closest(".card"); if(c) openModal(c.dataset.id);
 });
