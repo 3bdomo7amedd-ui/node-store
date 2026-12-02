@@ -1,6 +1,6 @@
 ﻿id,name,category,price,image,description,tags,inStock
 1,Arduino Uno R3,بوردات تطوير,450,images/arduino-uno.jpg,بورد أردوينو الأشهر للمبتدئين والمشاريع التعليمية. معالج ATmega328P، 14 مدخل/مخرج رقمي و6 مداخل أنالوج.,arduino|اردوينو|atmega328|مبتدئين,نعم
-2,ESP32 DevKit V1,بوردات تطوير,380,images/esp32.jpg,معالج ثنائي النواة مع WiFi وBluetooth مدمجين. مثالي لمشاريع إنترنت الأشياء IoT.,esp32|wifi|bluetooth|iot|انترنت الاشياء,نعم
+2,ESP32 DevKit V1,بوردات تطوير,380,images/parts/esp32.jpg,معالج ثنائي النواة مع WiFi وBluetooth مدمجين. مثالي لمشاريع إنترنت الأشياء IoT.,esp32|wifi|bluetooth|iot|انترنت الاشياء,نعم
 3,Raspberry Pi Pico,بوردات تطوير,260,images/pico.jpg,بورد بمعالج RP2040 ثنائي النواة، يدعم MicroPython وC/C++، بسعر اقتصادي.,raspberry|pico|rp2040|micropython,نعم
 4,STM32 Blue Pill,بوردات تطوير,320,images/bluepill.jpg,بورد STM32F103C8T6 بمعالج ARM Cortex-M3. اختيار ممتاز لتعلم الأنظمة المدمجة الاحترافية.,stm32|arm|cortex|embedded|مدمجة,لا
 5,حساس حرارة ورطوبة DHT22,حساسات,140,images/dht22.jpg,حساس رقمي دقيق لقياس درجة الحرارة والرطوبة، مناسب لمحطات الطقس والتحكم المناخي.,dht22|حرارة|رطوبة|sensor,نعم
