@@ -21,7 +21,7 @@
    "name": "ESP32 DevKit V1",
    "category": "بوردات تطوير",
    "price": 380,
-   "image": "images/esp32.jpg",
+   "image": "images/parts/esp32.jpg",
    "description": "معالج ثنائي النواة مع WiFi وBluetooth مدمجين. مثالي لمشاريع إنترنت الأشياء IoT.",
    "tags": [
     "esp32",
