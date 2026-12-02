@@ -10,7 +10,136 @@
       "description": "بورد أردوينو الأشهر للمبتدئين والمشاريع التعليمية. معالج ATmega328P، 14 مدخل/مخرج رقمي و6 مداخل أنالوج.",
       "tags": ["arduino", "اردوينو", "atmega328", "مبتدئين"],
       "inStock": true
+    },{
+      "id": 13,
+      "name": "مقاومة كربونية 1/4 وات - Carbon Resistor 0.25W",
+      "category": "مكونات إلكترونية",
+      "price": 1,
+      "image": "images/carbon-resistor.jpg",
+      "description": "مقاومة كربونية قياسية بقدرة 0.25 وات ودقة 5%، متوفرة بمختلف القيم لتحديد التيار وحماية المكونات في الدوائر الإلكترونية.",
+      "tags": ["resistor", "carbon resistor", "مقاومة", "مقاومه", "مقاومات", "1/4w", "ohm", "اوم"],
+      "inStock": true
     },
+    {
+      "id": 14,
+      "name": "مقاومة متغيرة 10K - Potentiometer 10K Ohm",
+      "category": "مكونات إلكترونية",
+      "price": 15,
+      "image": "images/potentiometer-10k.jpg",
+      "description": "مقاومة متغيرة دوارة 10 كيلو أوم 3 أطراف، للتحكم في الإشارات التناظرية، سطوع الشاشات، ومستوى الصوت.",
+      "tags": ["potentiometer", "variable resistor", "مقاومة متغيرة", "بوتنشيوميتر", "10k", "b10k"],
+      "inStock": true
+    },
+    {
+      "id": 15,
+      "name": "مكثف كيميائي - Electrolytic Capacitor",
+      "category": "مكونات إلكترونية",
+      "price": 3,
+      "image": "images/electrolytic-capacitor.jpg",
+      "description": "مكثف كيميائي قطبي لتنعيم التيار وتثبيت الجهد في دوائر الباور، متوفر بقيم وسعات مختلفة.",
+      "tags": ["capacitor", "electrolytic capacitor", "مكثف", "مكثف كيميائي", "مكثفات", "uf"],
+      "inStock": true
+    },
+    {
+      "id": 16,
+      "name": "مكثف سيراميك 100nF (104) - Ceramic Capacitor",
+      "category": "مكونات إلكترونية",
+      "price": 2,
+      "image": "images/ceramic-capacitor.jpg",
+      "description": "مكثف سيراميك غير قطبي لمنع التشويش وتصفية الإشارات عالية التردد في دوائر الميكروكنترولر.",
+      "tags": ["ceramic capacitor", "capacitor", "مكثف سيراميك", "مكثف", "104", "100nf", "pf"],
+      "inStock": true
+    },
+    {
+      "id": 17,
+      "name": "دايود توحيد 1N4007 - Rectifier Diode 1A 1000V",
+      "category": "مكونات إلكترونية",
+      "price": 2,
+      "image": "images/diode-1n4007.jpg",
+      "description": "دايود سيليكون قياسي يتحمل تيار 1 أمبير وجهد عكسي حتى 1000 فولت، لدوائر التوحيد والحماية من عكس القطبية.",
+      "tags": ["diode", "rectifier diode", "1n4007", "دايود", "ديود", "موحد", "توحيد"],
+      "inStock": true
+    },
+    {
+      "id": 18,
+      "name": "دايود زينر 5.1V - Zener Diode 5.1V 1W",
+      "category": "مكونات إلكترونية",
+      "price": 3,
+      "image": "images/zener-5v1.jpg",
+      "description": "دايود زينر بقدرة 1 وات لتثبيت الجهد عند 5.1 فولت وحماية مداخل الأردوينو والميكروكنترولر من الجهد الزائد.",
+      "tags": ["zener", "zener diode", "5.1v", "دايود زينر", "زينر", "تثبيت جهد"],
+      "inStock": true
+    },
+    {
+      "id": 19,
+      "name": "ترانزستور 2N2222 - NPN Transistor 2N2222",
+      "category": "مكونات إلكترونية",
+      "price": 4,
+      "image": "images/transistor-2n2222.jpg",
+      "description": "ترانزستور BJT من نوع NPN بتغليف TO-92، مثالي للتبديل السريع وتشغيل الأحمال الصغيرة والريليه.",
+      "tags": ["transistor", "npn", "2n2222", "bjt", "ترانزستور", "ترانزيستور"],
+      "inStock": true
+    },
+    {
+      "id": 20,
+      "name": "ترانزستور BC547 - NPN Transistor BC547",
+      "category": "مكونات إلكترونية",
+      "price": 3,
+      "image": "images/transistor-bc547.jpg",
+      "description": "ترانزستور NPN متعدد الاستخدامات لتكبير الإشارات الصغيرة وتطبيقات التبديل منخفضة التيار.",
+      "tags": ["transistor", "npn", "bc547", "ترانزستور", "ترانزيستور", "مكبر"],
+      "inStock": true
+    },
+    {
+      "id": 21,
+      "name": "موسفت قدرة IRF540N - N-Channel MOSFET",
+      "category": "مكونات إلكترونية",
+      "price": 15,
+      "image": "images/mosfet-irf540n.jpg",
+      "description": "ترانزستور موسفت للتحكم في الأحمال ذات التيار العالي والمواتير حتى 33 أمبير وجهد 100 فولت.",
+      "tags": ["mosfet", "irf540", "irf540n", "n-channel", "موسفت", "ترانزستور باور"],
+      "inStock": true
+    },
+    {
+      "id": 22,
+      "name": "منظم جهد 7805 - Voltage Regulator LM7805 5V",
+      "category": "مكونات إلكترونية",
+      "price": 8,
+      "image": "images/lm7805.jpg",
+      "description": "منظم جهد خطي يحوّل الجهد الداخل (7V إلى 35V) إلى خرج ثابت 5 فولت بتيار حتى 1.5 أمبير.",
+      "tags": ["voltage regulator", "regulator", "7805", "lm7805", "5v", "منظم جهد"],
+      "inStock": true
+    },
+    {
+      "id": 23,
+      "name": "ليد 5 مم - LED 5mm",
+      "category": "مكونات إلكترونية",
+      "price": 1,
+      "image": "images/led-5mm.jpg",
+      "description": "ليد إضاءة قياسي بقطر 5 مم للمؤشرات الضوئية والمشاريع التعليمية، متوفر بعدة ألوان.",
+      "tags": ["led", "5mm led", "ليد", "لمبة ليد", "اضاءة"],
+      "inStock": true
+    },
+    {
+      "id": 24,
+      "name": "مفتاح ضاغط - Push Button Switch 6x6mm",
+      "category": "مكونات إلكترونية",
+      "price": 2,
+      "image": "images/push-button.jpg",
+      "description": "سويتش ضاغط 4 أطراف يتوافق مع البريدبورد ولوحات التجارب كزر إدخال أو Reset.",
+      "tags": ["push button", "button", "switch", "tactile switch", "مفتاح", "زرار", "بوش بوتن"],
+      "inStock": true
+    },
+    {
+      "id": 25,
+      "name": "آي سي مؤقت NE555 - Timer IC NE555",
+      "category": "مكونات إلكترونية",
+      "price": 7,
+      "image": "images/ne555.jpg",
+      "description": "الدائرة المتكاملة الأشهر لتوليد النبضات والمؤقتات والمذبذبات في المشاريع الإلكترونية.",
+      "tags": ["ic", "ne555", "555", "timer", "اي سي", "مؤقت"],
+      "inStock": true
+    }
     {
       "id": 2,
       "name": "ESP32 DevKit V1",
