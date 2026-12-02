@@ -1,0 +1,125 @@
+{
+  "currency": "ج.م",
+  "products": [
+    {
+      "id": 1,
+      "name": "Arduino Uno R3",
+      "category": "بوردات تطوير",
+      "price": 450,
+      "image": "images/arduino-uno.jpg",
+      "description": "بورد أردوينو الأشهر للمبتدئين والمشاريع التعليمية. معالج ATmega328P، 14 مدخل/مخرج رقمي و6 مداخل أنالوج.",
+      "tags": ["arduino", "اردوينو", "atmega328", "مبتدئين"],
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "ESP32 DevKit V1",
+      "category": "بوردات تطوير",
+      "price": 380,
+      "image": "images/esp32.jpg",
+      "description": "معالج ثنائي النواة مع WiFi وBluetooth مدمجين. مثالي لمشاريع إنترنت الأشياء IoT.",
+      "tags": ["esp32", "wifi", "bluetooth", "iot", "انترنت الاشياء"],
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "Raspberry Pi Pico",
+      "category": "بوردات تطوير",
+      "price": 260,
+      "image": "images/pico.jpg",
+      "description": "بورد بمعالج RP2040 ثنائي النواة، يدعم MicroPython وC/C++، بسعر اقتصادي.",
+      "tags": ["raspberry", "pico", "rp2040", "micropython"],
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "name": "STM32 Blue Pill",
+      "category": "بوردات تطوير",
+      "price": 320,
+      "image": "images/bluepill.jpg",
+      "description": "بورد STM32F103C8T6 بمعالج ARM Cortex-M3. اختيار ممتاز لتعلم الأنظمة المدمجة الاحترافية.",
+      "tags": ["stm32", "arm", "cortex", "embedded", "مدمجة"],
+      "inStock": false
+    },
+    {
+      "id": 5,
+      "name": "حساس حرارة ورطوبة DHT22",
+      "category": "حساسات",
+      "price": 140,
+      "image": "images/dht22.jpg",
+      "description": "حساس رقمي دقيق لقياس درجة الحرارة والرطوبة، مناسب لمحطات الطقس والتحكم المناخي.",
+      "tags": ["dht22", "حرارة", "رطوبة", "sensor"],
+      "inStock": true
+    },
+    {
+      "id": 6,
+      "name": "حساس مسافة بالموجات فوق الصوتية HC-SR04",
+      "category": "حساسات",
+      "price": 65,
+      "image": "images/hcsr04.jpg",
+      "description": "قياس مسافة من 2 سم إلى 400 سم. شائع في الروبوتات وتفادي العوائق.",
+      "tags": ["ultrasonic", "مسافة", "روبوت", "hc-sr04"],
+      "inStock": true
+    },
+    {
+      "id": 7,
+      "name": "شاشة OLED 0.96 بوصة I2C",
+      "category": "شاشات",
+      "price": 170,
+      "image": "images/oled.jpg",
+      "description": "شاشة OLED مونوكروم 128x64 بتوصيل I2C بسلكين فقط، مناسبة لعرض البيانات في المشاريع الصغيرة.",
+      "tags": ["oled", "i2c", "ssd1306", "display"],
+      "inStock": true
+    },
+    {
+      "id": 8,
+      "name": "ريليه 4 قنوات 5V",
+      "category": "وحدات ومكونات",
+      "price": 120,
+      "image": "images/relay4.jpg",
+      "description": "وحدة ريليه بأربع قنوات للتحكم في الأحمال الكهربائية من الميكروكنترولر، مع عزل ضوئي.",
+      "tags": ["relay", "ريليه", "تحكم", "اتمتة"],
+      "inStock": true
+    },
+    {
+      "id": 9,
+      "name": "بريدبورد 830 نقطة",
+      "category": "وحدات ومكونات",
+      "price": 75,
+      "image": "images/breadboard.jpg",
+      "description": "لوح تجارب بدون لحام بـ 830 نقطة توصيل، لبناء النماذج الأولية بسرعة.",
+      "tags": ["breadboard", "بريدبورد", "نماذج"],
+      "inStock": true
+    },
+    {
+      "id": 10,
+      "name": "طقم أسلاك جامبر 120 قطعة",
+      "category": "وحدات ومكونات",
+      "price": 60,
+      "image": "images/jumpers.jpg",
+      "description": "أسلاك توصيل ذكر/ذكر وذكر/أنثى وأنثى/أنثى بأطوال وألوان مختلفة.",
+      "tags": ["jumper", "اسلاك", "wires"],
+      "inStock": true
+    },
+    {
+      "id": 11,
+      "name": "موتور سيرفو SG90",
+      "category": "موتورات",
+      "price": 85,
+      "image": "images/sg90.jpg",
+      "description": "سيرفو صغير خفيف بزاوية دوران 180 درجة، شائع في الروبوتات والأذرع الميكانيكية.",
+      "tags": ["servo", "سيرفو", "موتور", "sg90"],
+      "inStock": true
+    },
+    {
+      "id": 12,
+      "name": "مبرمج USB to TTL CP2102",
+      "category": "أدوات",
+      "price": 95,
+      "image": "images/cp2102.jpg",
+      "description": "محوّل USB إلى Serial لبرمجة البوردات وقراءة البيانات التسلسلية.",
+      "tags": ["cp2102", "ttl", "uart", "serial", "programmer"],
+      "inStock": true
+    }
+  ]
+}
